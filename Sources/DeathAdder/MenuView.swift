@@ -38,25 +38,31 @@ struct MenuView: View {
         .frame(width: 320)
     }
 
+    private let minDPI = Double(Mouse.dpiRange.lowerBound), maxDPI = Double(Mouse.dpiRange.upperBound)
+
     private var dpi: some View {
         VStack(alignment: .leading) {
             HStack {
+                // Logarithmic so everyday values (400–3200) get most of the track.
                 Slider(
                     value: Binding(
-                        get: { Double(model.profile.dpi) },
-                        set: { model.profile.dpi = Int($0) }
+                        get: { log(Double(model.profile.dpi) / minDPI) / log(maxDPI / minDPI) },
+                        set: { model.profile.dpi = Int((minDPI * pow(maxDPI / minDPI, $0) / 100).rounded()) * 100 }
                     ),
-                    in: Double(Mouse.dpiRange.lowerBound)...Double(Mouse.dpiRange.upperBound),
-                    step: 100
+                    in: 0...1
                 )
                 Text("\(model.profile.dpi)").monospacedDigit().frame(width: 48, alignment: .trailing)
             }
             HStack(spacing: 4) {
                 ForEach(model.profile.presets, id: \.self) { preset in
-                    Button("\(preset)") { model.profile.dpi = preset }
-                        .buttonStyle(.bordered)
-                        .tint(preset == model.profile.dpi ? .accentColor : nil)
-                        .contextMenu {
+                    Group {
+                        if preset == model.profile.dpi {
+                            Button("\(preset)") {}.buttonStyle(.borderedProminent)
+                        } else {
+                            Button("\(preset)") { model.profile.dpi = preset }.buttonStyle(.bordered)
+                        }
+                    }
+                    .contextMenu {
                             Button("Remove") { model.profile.presets.removeAll { $0 == preset } }
                         }
                 }
