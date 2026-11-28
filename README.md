@@ -7,6 +7,15 @@ Tiny native macOS menu bar app for the **Razer DeathAdder Elite** (USB `1532:005
 - Logo and scroll wheel: off, static, spectrum, breathe (random / one / two colors), reactive; brightness per LED
 - Settings re-applied when the mouse is plugged in and when the Mac wakes; launch at login
 
+## Install
+
+Download `DeathAdder-*.zip` from [Releases](https://github.com/dev-andrey/deathadder/releases), unzip, and move `DeathAdder.app` to `/Applications`.
+The app is ad-hoc signed, not notarized, so macOS blocks the first launch. Allow it in System Settings → Privacy & Security → Open Anyway, or run:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/DeathAdder.app
+```
+
 ## Build
 
 ```sh
