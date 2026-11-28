@@ -1,5 +1,7 @@
 # DeathAdder
 
+Website and install guide: https://dev-andrey.github.io/deathadder/
+
 Tiny native macOS menu bar app for the **Razer DeathAdder Elite** (USB `1532:005C`), Apple Silicon only (macOS 14+).
 
 - DPI 100–16000 with saved presets
@@ -9,7 +11,7 @@ Tiny native macOS menu bar app for the **Razer DeathAdder Elite** (USB `1532:005
 
 ## Install
 
-Download `DeathAdder-*.zip` from [Releases](https://github.com/dev-andrey/deathadder/releases), unzip, and move `DeathAdder.app` to `/Applications`.
+Download `DeathAdder.zip` from [Releases](https://github.com/dev-andrey/deathadder/releases), unzip, and move `DeathAdder.app` to `/Applications`.
 The app is ad-hoc signed, not notarized, so macOS blocks the first launch. Allow it in System Settings → Privacy & Security → Open Anyway, or run:
 
 ```sh

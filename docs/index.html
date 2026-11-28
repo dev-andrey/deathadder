@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeathAdder Elite driver for Mac: free app for DPI and lighting</title>
+<meta name="description" content="Free app to change sensitivity (DPI), polling rate and lighting on the Razer DeathAdder Elite mouse on Macs with Apple silicon (M1 or newer). Step-by-step install guide.">
+<link rel="canonical" href="https://dev-andrey.github.io/deathadder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DeathAdder Elite driver for Mac">
+<meta property="og:description" content="Change DPI, polling rate and lighting on the DeathAdder Elite from your Mac's menu bar. Free and open source.">
+<meta property="og:url" content="https://dev-andrey.github.io/deathadder/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='9' fill='%2316202B'/%3E%3Crect x='15' y='6' width='2' height='6' rx='1' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DeathAdder","operatingSystem":"macOS 14 or later (Apple silicon)","applicationCategory":"UtilitiesApplication","description":"Menu bar app to change DPI, polling rate and lighting on the Razer DeathAdder Elite mouse.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/dev-andrey/deathadder/releases/latest/download/DeathAdder.zip","license":"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}
+</script>
+<style>
+:root {
+  --desk: #E4E8EC;
+  --paper: #FBFCFD;
+  --ink: #16202B;
+  --muted: #56616D;
+  --line: #C6CED6;
+  --accent: #2952CC;
+  --glow: #FFB020;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --measure: 34em;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Menu bar strip that the panel hangs from */
+.menubar {
+  background: rgba(251, 252, 253, 0.72);
+  border-bottom: 1px solid var(--line);
+  font: 500 0.8125rem/1 var(--sys);
+}
+.menubar .wrap { display: flex; align-items: center; gap: 1.25rem; height: 2rem; }
+.menubar .app { font-weight: 700; }
+.menubar .spacer { flex: 1; }
+.menubar .status { color: var(--muted); }
+.mb-icon {
+  display: grid; place-items: center;
+  width: 1.75rem; height: 1.375rem; border-radius: 5px;
+  background: rgba(22, 32, 43, 0.12);
+}
+
+/* Hero */
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 3rem;
+  align-items: start;
+}
+.pitch { padding: 4.5rem 0 4rem; }
+h1 {
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.6vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.5rem;
+  max-width: 11ch;
+}
+.lede { font-size: 1.25rem; line-height: 1.5; max-width: 26em; margin: 0 0 2rem; color: #2A3642; }
+.download {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--ink); color: var(--paper);
+  font-weight: 600; font-size: 1.125rem;
+  padding: 0.95rem 1.5rem; border-radius: 0.75rem;
+  text-decoration: none;
+}
+.download:hover { background: #24313F; }
+.download svg { flex: none; }
+.requires { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--muted); max-width: 30em; }
+
+/* Replica of the app's menu panel */
+.panel-col { position: relative; padding-top: 0.4rem; }
+.panel {
+  font: 400 0.8125rem/1.35 var(--sys);
+  background: rgba(246, 247, 249, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 18px 40px -12px rgba(22, 32, 43, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.6) inset;
+  display: grid; gap: 10px;
+}
+.p-head { display: flex; align-items: center; gap: 6px; }
+.p-head strong { font-size: 0.9375rem; flex: 1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #2DBE60; }
+.p-muted { color: #6E7781; }
+.group {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 7px;
+  padding: 8px 9px 9px;
+}
+.group > .gl { font-weight: 600; font-size: 0.75rem; color: #3E4751; display: block; margin-bottom: 6px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.row input[type=range] { flex: 1; accent-color: #2E6BE6; margin: 0; }
+.num { font-variant-numeric: tabular-nums; min-width: 3em; text-align: right; }
+.presets { display: flex; gap: 4px; margin-top: 7px; }
+.chip {
+  font: inherit; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 5px;
+  border: 0; background: rgba(0, 0, 0, 0.08); color: var(--ink);
+  cursor: pointer;
+}
+.chip[aria-pressed=true] { background: #2E6BE6; color: #fff; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(0, 0, 0, 0.08); border-radius: 6px; padding: 2px; }
+.seg button { font: inherit; font-size: 0.75rem; border: 0; background: none; padding: 3px 0; border-radius: 4px; cursor: pointer; color: var(--ink); }
+.seg button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.swatches { display: flex; gap: 6px; }
+.sw {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  cursor: pointer; padding: 0;
+}
+.sw[aria-pressed=true] { box-shadow: 0 0 0 2px #2E6BE6; }
+.led {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 10px 2px var(--glow);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.p-foot { display: flex; align-items: center; border-top: 1px solid rgba(0, 0, 0, 0.1); padding-top: 9px; }
+.p-foot .toggle { flex: 1; display: flex; align-items: center; gap: 6px; }
+.fake-switch { width: 26px; height: 15px; border-radius: 8px; background: #2DBE60; position: relative; }
+.fake-switch::after { content: ""; position: absolute; right: 1px; top: 1px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+.fake-btn { background: rgba(0, 0, 0, 0.08); border-radius: 5px; padding: 2px 9px; }
+.panel-note { font-size: 0.875rem; color: var(--muted); margin: 0.85rem 0.25rem 0; }
+
+/* Content sections */
+main section { padding: 5rem 0; }
+.paper { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+h2 {
+  font-weight: 800; font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+  line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 0.75rem;
+}
+.sub { color: var(--muted); max-width: var(--measure); margin: 0 0 3rem; }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 3.25rem; }
+ol.steps > li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 17rem; gap: 0 2rem; align-items: start;
+}
+ol.steps > li::before {
+  content: counter(step);
+  font-weight: 800; font-size: 2.75rem; line-height: 0.9; letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.steps h3 { font-size: 1.375rem; line-height: 1.2; margin: 0.1rem 0 0.6rem; letter-spacing: -0.01em; }
+.steps p { margin: 0 0 0.75rem; max-width: var(--measure); }
+.steps .why { color: var(--muted); font-size: 0.9375rem; }
+kbd, .ui {
+  font: 600 0.9em var(--sys);
+  background: var(--desk); border: 1px solid var(--line); border-radius: 5px;
+  padding: 0.05em 0.4em; white-space: nowrap;
+}
+.visual {
+  font: 400 0.8125rem/1.35 var(--sys);
+  background: var(--desk); border-radius: 12px; padding: 1.25rem;
+  min-height: 8.5rem; display: grid; place-items: center;
+}
+.file { display: grid; justify-items: center; gap: 6px; }
+.app-tile { width: 56px; height: 56px; border-radius: 13px; background: var(--ink); display: grid; place-items: center; }
+.drag { display: flex; align-items: center; gap: 14px; }
+.drag .arrow { color: var(--muted); font-size: 1.25rem; }
+.folder { width: 88px; height: 58px; border-radius: 6px; background: #5FA4EE; position: relative; display: grid; place-items: end center; color: #fff; font-size: 0.6875rem; padding-bottom: 4px; }
+.folder::before { content: ""; position: absolute; left: 0; top: -6px; width: 26px; height: 10px; border-radius: 4px 4px 0 0; background: #5FA4EE; }
+.settings { width: 100%; background: #fff; border-radius: 8px; padding: 10px 12px; border: 1px solid var(--line); }
+.settings .t { font-weight: 600; margin-bottom: 4px; }
+.settings .r { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: #3E4751; }
+.settings .b { background: #fff; border: 1px solid #B9C1C9; border-radius: 6px; padding: 3px 9px; font-weight: 500; white-space: nowrap; box-shadow: 0 0 0 3px rgba(41, 82, 204, 0.25); }
+.mini-bar { width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; color: var(--muted); }
+.mini-bar .mb-icon { background: rgba(41, 82, 204, 0.18); box-shadow: 0 0 0 2px rgba(41, 82, 204, 0.4); }
+
+dl.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 3rem; margin: 0; max-width: 56rem; }
+.features dt { font-weight: 600; font-size: 1.125rem; margin-bottom: 0.3rem; }
+.features dd { margin: 0; color: #2A3642; max-width: 28em; }
+
+.faq { max-width: 44rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; position: relative;
+  font-weight: 600; font-size: 1.125rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: 0.95rem; font-size: 1.5rem; font-weight: 400; color: var(--muted); transition: transform 0.2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 1.25rem; max-width: var(--measure); }
+
+footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.9375rem; }
+footer p { margin: 0 0 0.5rem; max-width: 44em; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 0; }
+  .pitch { padding: 3rem 0 2.5rem; }
+  .panel-col { max-width: 20rem; padding-bottom: 3rem; }
+  ol.steps > li { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  ol.steps > li .visual { grid-column: 2; margin-top: 0.75rem; }
+  ol.steps > li::before { font-size: 2.25rem; }
+  dl.features { grid-template-columns: 1fr; }
+  .menubar .hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="menubar" aria-hidden="true">
+  <div class="wrap">
+    <span class="app">Finder</span><span class="hide-sm">File</span><span class="hide-sm">Edit</span><span class="hide-sm">View</span>
+    <span class="spacer"></span>
+    <span class="mb-icon"><svg width="10" height="15" viewBox="0 0 10 15"><rect x="0.75" y="0.75" width="8.5" height="13.5" rx="4.25" fill="none" stroke="#16202B" stroke-width="1.5"/><line x1="5" y1="2.5" x2="5" y2="5.5" stroke="#16202B" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    <span class="status">Sat 10:48</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Your DeathAdder Elite, set up on a Mac.</h1>
+      <p class="lede">A small free app that lives in your menu bar. Change sensitivity, polling rate and lighting, and your mouse keeps the settings after every restart.</p>
+      <a class="download" href="https://github.com/dev-andrey/deathadder/releases/latest/download/DeathAdder.zip">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10m0 0-4-4m4 4 4-4M3 15h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download for Mac
+      </a>
+      <p class="requires">Free and open source, 3 MB. Needs a Mac with Apple silicon (M1 or newer) running macOS 14 Sonoma or later. Then follow the <a href="#install">four install steps</a>.</p>
+    </div>
+
+    <div class="panel-col">
+      <div class="panel" role="group" aria-label="Preview of the DeathAdder menu">
+        <div class="p-head"><strong>DeathAdder Elite</strong><span class="dot"></span><span class="p-muted">Connected</span></div>
+        <div class="group">
+          <label class="gl" for="dpi">Sensitivity</label>
+          <div class="row"><input id="dpi" type="range" min="0" max="1" step="0.001"><span class="num" id="dpi-num">1600</span></div>
+          <div class="presets" id="presets"></div>
+        </div>
+        <div class="group">
+          <span class="gl">Polling rate</span>
+          <div class="seg" id="poll"><button aria-pressed="false">125 Hz</button><button aria-pressed="false">500 Hz</button><button aria-pressed="true">1000 Hz</button></div>
+        </div>
+        <div class="group">
+          <span class="gl">Logo</span>
+          <div class="row"><span class="p-muted">Static</span><span style="flex:1"></span><span class="led" aria-hidden="true"></span></div>
+          <div class="row" style="margin-top:8px"><div class="swatches" id="swatches"></div></div>
+        </div>
+        <div class="p-foot"><span class="toggle"><span class="fake-switch"></span>Launch at login</span><span class="fake-btn">Quit</span></div>
+      </div>
+      <p class="panel-note">This is what the app looks like. Try the controls: this copy doesn't touch your mouse.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="paper" id="install">
+    <div class="wrap">
+      <h2>Install it in about two minutes</h2>
+      <p class="sub">Plug in your mouse first. You'll need your Mac's login password once, in step 3.</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Download the app</h3>
+            <p>Click <a href="https://github.com/dev-andrey/deathadder/releases/latest/download/DeathAdder.zip">Download for Mac</a>. Safari unzips it for you. In Chrome or Firefox, open your Downloads folder and double-click <span class="ui">DeathAdder.zip</span>.</p>
+            <p class="why">You'll end up with an app called DeathAdder in Downloads.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="file"><div class="app-tile"><svg width="20" height="30" viewBox="0 0 10 15"><rect x="0.75" y="0.75" width="8.5" height="13.5" rx="4.25" fill="none" stroke="#FBFCFD" stroke-width="1.2"/><line x1="5" y1="2.5" x2="5" y2="5.5" stroke="#FFB020" stroke-width="1.4" stroke-linecap="round"/></svg></div>DeathAdder</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Move it to Applications</h3>
+            <p>Open Finder and drag DeathAdder from Downloads onto <span class="ui">Applications</span> in the sidebar.</p>
+            <p class="why">Launch at login only works from the Applications folder.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="drag"><div class="app-tile"><svg width="20" height="30" viewBox="0 0 10 15"><rect x="0.75" y="0.75" width="8.5" height="13.5" rx="4.25" fill="none" stroke="#FBFCFD" stroke-width="1.2"/><line x1="5" y1="2.5" x2="5" y2="5.5" stroke="#FFB020" stroke-width="1.4" stroke-linecap="round"/></svg></div><span class="arrow">→</span><div class="folder">Applications</div></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Allow it to open</h3>
+            <p>Double-click DeathAdder. macOS will say it can't check the app; click <span class="ui">Done</span>. Then open <span class="ui">System Settings</span>, choose <span class="ui">Privacy &amp; Security</span>, scroll down to the Security section and click <span class="ui">Open Anyway</span> next to the DeathAdder message. Enter your password and click <span class="ui">Open Anyway</span> once more.</p>
+            <p class="why">macOS asks this for apps that aren't registered with Apple's paid developer program. You only do it once.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="settings"><div class="t">Security</div><div class="r"><span>“DeathAdder” was blocked to protect your Mac.</span><span class="b">Open Anyway</span></div></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Find it in the menu bar</h3>
+            <p>DeathAdder has no window and no Dock icon. Look for the small mouse icon at the top right of your screen and click it. Switch on <span class="ui">Launch at login</span> so it starts with your Mac.</p>
+            <p class="why">If the menu says Not connected, unplug the mouse and plug it back in.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="mini-bar"><span>Wi‑Fi</span><span class="mb-icon"><svg width="10" height="15" viewBox="0 0 10 15"><rect x="0.75" y="0.75" width="8.5" height="13.5" rx="4.25" fill="none" stroke="#16202B" stroke-width="1.5"/><line x1="5" y1="2.5" x2="5" y2="5.5" stroke="#16202B" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>10:48</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What you can change</h2>
+      <p class="sub">Everything the mouse supports, in one menu.</p>
+      <dl class="features">
+        <div><dt>Sensitivity</dt><dd>Any DPI from 100 to 16,000. Save the values you use as presets and switch between them with one click.</dd></div>
+        <div><dt>Polling rate</dt><dd>How often the mouse reports to your Mac: 125, 500 or 1000 times a second.</dd></div>
+        <div><dt>Lighting</dt><dd>Logo and scroll wheel separately: off, a single color, a color cycle, breathing in one or two colors, or a glow that reacts to clicks. Brightness for each.</dd></div>
+        <div><dt>Settings that stick</dt><dd>Your settings come back when you plug the mouse in, after your Mac wakes from sleep and after a restart.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="paper">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does it work with other Razer mice?</summary>
+          <p>No. It's built only for the DeathAdder Elite and won't detect other models.</p>
+        </details>
+        <details>
+          <summary>Does it work on an Intel Mac?</summary>
+          <p>No. It needs a Mac with Apple silicon: M1, M2, M3, M4 or newer. To check, open the Apple menu and choose About This Mac. Look for “Chip: Apple M…”.</p>
+        </details>
+        <details>
+          <summary>Do I need any other Razer software?</summary>
+          <p>No. If another mouse utility is running, quit it first, because only one app can talk to the mouse at a time.</p>
+        </details>
+        <details>
+          <summary>Is it safe?</summary>
+          <p>The app doesn't connect to the internet or collect any data. It only talks to your mouse over USB. All of its code is <a href="https://github.com/dev-andrey/deathadder">public on GitHub</a>, so anyone can check what it does.</p>
+        </details>
+        <details>
+          <summary>How do I remove it?</summary>
+          <p>Click the mouse icon in the menu bar, turn off Launch at login, and click Quit. Then drag DeathAdder from Applications to the Trash.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Open source under the GPL-2.0 license, based on the <a href="https://github.com/openrazer/openrazer">openrazer</a> project. <a href="https://github.com/dev-andrey/deathadder">Source code and issues on GitHub</a>.</p>
+    <p>Not affiliated with or endorsed by Razer Inc. Razer and DeathAdder are trademarks of Razer Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var min = 100, max = 16000, presets = [400, 800, 1600, 3200], dpi = 1600;
+  var slider = document.getElementById('dpi'), num = document.getElementById('dpi-num'), box = document.getElementById('presets');
+  var toPos = function (v) { return Math.log(v / min) / Math.log(max / min); };
+  var toDpi = function (p) { return Math.round(min * Math.pow(max / min, p) / 100) * 100; };
+  presets.forEach(function (v) {
+    var b = document.createElement('button');
+    b.className = 'chip'; b.textContent = v;
+    b.addEventListener('click', function () { set(v); });
+    box.appendChild(b);
+  });
+  function set(v) {
+    dpi = v; num.textContent = v; slider.value = toPos(v);
+    slider.setAttribute('aria-valuetext', v + ' DPI');
+    [].forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', String(+b.textContent === v)); });
+  }
+  slider.addEventListener('input', function () { set(toDpi(+slider.value)); });
+  set(dpi);
+
+  document.querySelectorAll('#poll button').forEach(function (b, _, all) {
+    b.addEventListener('click', function () { all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
+  });
+
+  var colors = [['Amber', '#FFB020'], ['Red', '#FF3B30'], ['Blue', '#2E6BE6'], ['Violet', '#A35BFF'], ['White', '#F2F4F7']];
+  var sw = document.getElementById('swatches');
+  colors.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.className = 'sw'; b.style.background = c[1];
+    b.setAttribute('aria-label', c[0]); b.setAttribute('aria-pressed', String(i === 0));
+    b.addEventListener('click', function () {
+      document.documentElement.style.setProperty('--glow', c[1]);
+      [].forEach.call(sw.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+    sw.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
