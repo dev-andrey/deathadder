@@ -31,3 +31,10 @@ Layout: `status, tid, 0, 0, 0, size, class, cmd, args[80], crc = XOR(bytes 2..87
 | DPI get/set | FF | 04/85·05/07 | `01 XH XL YH YL 00 00` |
 
 LEDs: scroll `0x01`, logo `0x04`. Ported from [openrazer](https://github.com/openrazer/openrazer) via razer-macos/librazermacos.
+
+## License
+
+GPL-2.0 (see `LICENSE`), since the USB transport and protocol handling are derived from
+[openrazer](https://github.com/openrazer/openrazer) and [razer-macos](https://github.com/1kc/razer-macos), both GPL-2.0.
+
+Not affiliated with or endorsed by Razer Inc. Razer and DeathAdder are trademarks of Razer Inc.
