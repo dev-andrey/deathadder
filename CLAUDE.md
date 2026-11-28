@@ -16,4 +16,6 @@ Menu bar app for one mouse only: Razer DeathAdder Elite (1532:005C), arm64, macO
 - `Sources/DeathAdderKit`: `Report` (90-byte frame, CRC, one constructor per command) and `Mouse` (typed API, throws on non-OK status), plus `MouseWatcher`. New mouse commands go here as a `Report` constructor, a `Mouse` method and a golden test.
 - `Sources/DeathAdder`: SwiftUI `MenuBarExtra`. `AppModel.profile` is the single source of truth. Its `didSet` saves to UserDefaults and writes only the fields that changed (`push(changedFrom:)`). On attach or wake the whole profile is pushed. On the first connect with no saved profile, DPI, poll rate and brightness are read from the device instead.
 
+App icon: `Resources/AppIcon.icon` is an Icon Composer bundle (background and mouse layers plus `icon.json`), compiled by `actool` in `bundle.sh`. Don't replace it with an `.icns` or asset-catalog PNG: macOS 26+ draws those on a gray plate. `actool` needs absolute paths for `.icon` input and output. To see the icon the way macOS draws it, use `NSWorkspace.shared.icon(forFile:)`.
+
 The protocol reference is the table in README.md. The original per-device logic is in razer-macos `librazermacos/src/lib/razermouse_driver.c` (cases for `USB_DEVICE_ID_RAZER_DEATHADDER_ELITE`).
